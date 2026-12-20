@@ -456,7 +456,11 @@ aside {
   --mobile-nav-accent: var(--qb-accent);
   --mobile-nav-soft: var(--qb-accent-soft);
   --mobile-nav-rule: var(--qb-border);
+  background: var(--qb-surface);
   color: var(--qb-ink);
+}
+.qb-shell .app-mobile-navigation button {
+  background: var(--qb-surface);
 }
 .app-shell .app-mobile-bar {
   display: flex;

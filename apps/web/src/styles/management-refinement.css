@@ -204,3 +204,145 @@
     justify-self: start;
   }
 }
+/* Teacher folio styling for Classes; Admin views remain unaffected. */
+.qb-shell .catalog-page {
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.qb-shell .catalog-page > h2 {
+  margin: 32px 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.qb-shell .catalog-panel {
+  background: var(--qb-surface);
+  border: 0;
+  border-top: 1px solid var(--qb-ink);
+  border-bottom: 1px solid var(--qb-border);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+.qb-shell .catalog-page .management-form-actions {
+  border-top-color: var(--qb-border);
+}
+.qb-shell .catalog-page .card {
+  background: var(--qb-surface);
+  border: 1px solid var(--qb-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+.qb-shell .catalog-page .empty {
+  background: var(--qb-surface);
+  border: 1px solid var(--qb-border);
+  border-radius: 0;
+  color: var(--qb-muted);
+}
+.catalog-list {
+  border-top: 1px solid var(--qb-ink);
+  margin-top: 20px;
+}
+.catalog-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--qb-border);
+}
+.qb-shell .catalog-list-heading h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+.qb-shell .catalog-list-heading p {
+  color: var(--qb-muted);
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+.catalog-list-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--qb-border);
+  color: var(--qb-ink);
+  text-decoration: none;
+}
+.catalog-list-row:hover h2 {
+  color: var(--qb-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.catalog-list-index {
+  align-self: start;
+  color: var(--qb-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 4px;
+}
+.catalog-list-identity {
+  min-width: 0;
+}
+.qb-shell .catalog-list-identity h2 {
+  font-size: 21px;
+  line-height: 29px;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.qb-shell .catalog-list-identity p {
+  margin: 6px 0 0;
+  color: var(--qb-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.catalog-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.catalog-status-active {
+  color: var(--qb-success);
+}
+.catalog-status-active::before {
+  content: "●";
+  font-size: 11px;
+}
+.catalog-status-archived {
+  color: var(--qb-secondary);
+}
+.catalog-status-archived::before {
+  content: "—";
+}
+.qb-shell .class-student-list {
+  background: var(--qb-surface);
+  border: 0;
+  border-top: 1px solid var(--qb-ink);
+  border-bottom: 1px solid var(--qb-border);
+  border-radius: 0;
+}
+.qb-shell .class-student-row + .class-student-row {
+  border-top-color: var(--qb-border);
+}
+.qb-shell .class-student-identity > span {
+  color: var(--qb-secondary);
+}
+@media (min-width: 1100px) {
+  .qb-shell .class-student-picker > :nth-child(even) {
+    border-left-color: var(--qb-border);
+  }
+}
+@media (max-width: 700px) {
+  .qb-shell .catalog-panel {
+    padding: 20px 16px;
+  }
+  .catalog-list-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .catalog-list-row > .catalog-status {
+    grid-column: 2;
+  }
+}

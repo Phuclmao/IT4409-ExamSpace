@@ -694,3 +694,40 @@
     flex-basis: 100%;
   }
 }
+/* Keep Grading / Results aligned when rendered inside the teacher .qb-shell. */
+.qb-shell .record-page {
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.qb-shell .record-release > button {
+  background: transparent;
+  color: var(--record-action);
+  border: 1px solid #7b857c;
+}
+.qb-shell .record-release > button:hover {
+  background: var(--qb-hover-tint);
+}
+@media (max-width: 1200px) {
+  .qb-shell .record-heading {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .qb-shell .record-heading > a {
+    padding-top: 0;
+  }
+  .qb-shell .marking-question {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .qb-shell .marking-score {
+    border-left: 0;
+    border-top: 1px solid var(--record-rule);
+    padding: 24px 0 0;
+  }
+  .qb-shell .marking-score-context {
+    display: block;
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--record-secondary);
+  }
+}
