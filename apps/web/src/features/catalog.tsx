@@ -37,10 +37,30 @@ export function CatalogList({ bank = false }: { bank?: boolean }) {
   const paging = useCatalogPage<Catalog>(path, `/teacher/${path}`, true);
   const q = paging.query;
   return (
-    <>
-      <h1>{bank ? "Ngân hàng câu hỏi" : "Lớp học của tôi"}</h1>
+    <div className={bank ? undefined : "catalog-page"}>
+      {bank ? (
+        <h1>Ngân hàng câu hỏi</h1>
+      ) : (
+        <>
+          <nav className="qb-breadcrumb" aria-label="Đường dẫn">
+            <Link to="/teacher">Không gian giảng viên</Link>
+            <span>/</span>
+            <span aria-current="page">Lớp học</span>
+          </nav>
+          <div className="qb-page-heading">
+            <div>
+              <p className="qb-kicker">Hồ sơ giảng dạy / Lớp học</p>
+              <h1>Lớp học của tôi</h1>
+              <p>
+                Tạo lớp, quản lý danh sách sinh viên và theo dõi bài thi đã
+                giao.
+              </p>
+            </div>
+          </div>
+        </>
+      )}
       <form
-        className={bank ? "card grid" : "card management-form"}
+        className={bank ? "card grid" : "catalog-panel management-form"}
         onSubmit={async (e) => {
           e.preventDefault();
           const f = e.currentTarget;
@@ -80,7 +100,7 @@ export function CatalogList({ bank = false }: { bank?: boolean }) {
       <ErrorBox error={error} />
       {q.isPending ? (
         <Loading />
-      ) : (
+      ) : bank ? (
         <div className="grid">
           {paging.items.map((c) => (
             <Link className="card" key={c.id} to={`/teacher/${path}/${c.id}`}>
@@ -93,6 +113,47 @@ export function CatalogList({ bank = false }: { bank?: boolean }) {
             </Link>
           ))}
         </div>
+      ) : (
+        paging.items.length > 0 && (
+          <section className="catalog-list" aria-label="Danh sách lớp học">
+            <div className="catalog-list-heading">
+              <div>
+                <h2>Danh sách lớp</h2>
+                <p>Chọn một lớp để quản lý sinh viên và bài thi đã giao.</p>
+              </div>
+              <span className="qb-muted">
+                {paging.items.length} lớp đang hiển thị
+              </span>
+            </div>
+            {paging.items.map((c, index) => {
+              const archived = Boolean(c.isArchived || c.archivedAt);
+              const meta = [c.code, c.description].filter(Boolean).join(" · ");
+              return (
+                <Link
+                  className="catalog-list-row"
+                  key={c.id}
+                  to={`/teacher/${path}/${c.id}`}
+                >
+                  <span className="catalog-list-index" aria-hidden="true">
+                    {String((paging.page - 1) * 20 + index + 1).padStart(
+                      2,
+                      "0",
+                    )}
+                  </span>
+                  <div className="catalog-list-identity">
+                    <h2>{c.title || c.name}</h2>
+                    {meta && <p>{meta}</p>}
+                  </div>
+                  <span
+                    className={`catalog-status ${archived ? "catalog-status-archived" : "catalog-status-active"}`}
+                  >
+                    {archived ? "Đã lưu trữ" : "Đang hoạt động"} →
+                  </span>
+                </Link>
+              );
+            })}
+          </section>
+        )
       )}
       {!bank &&
         q.isSuccess &&
@@ -105,7 +166,7 @@ export function CatalogList({ bank = false }: { bank?: boolean }) {
         paging={paging}
         className={bank ? undefined : "management-pager"}
       />
-    </>
+    </div>
   );
 }
 export function CatalogDetail({ bank = false }: { bank?: boolean }) {
@@ -141,12 +202,42 @@ export function CatalogDetail({ bank = false }: { bank?: boolean }) {
   if (q.isPending) return <Loading />;
   const c = q.data;
   if (!c) return <ErrorBox error={q.error} />;
+  const archived = Boolean(c.isArchived || c.archivedAt);
   return (
-    <>
-      <h1>{c.title || c.name}</h1>
+    <div className={bank ? undefined : "catalog-page"}>
+      {bank ? (
+        <h1>{c.title || c.name}</h1>
+      ) : (
+        <>
+          <nav className="qb-breadcrumb" aria-label="Đường dẫn">
+            <Link to="/teacher">Không gian giảng viên</Link>
+            <span>/</span>
+            <Link to="/teacher/classes">Lớp học</Link>
+            <span>/</span>
+            <span aria-current="page">{c.title || c.name}</span>
+          </nav>
+          <div className="qb-page-heading">
+            <div>
+              <p className="qb-kicker">
+                {c.code ? `Lớp học / ${c.code}` : "Hồ sơ giảng dạy / Lớp học"}
+              </p>
+              <h1>{c.title || c.name}</h1>
+              <p>
+                {c.description ||
+                  "Quản lý thông tin lớp, sinh viên và các bài thi đã giao."}
+              </p>
+            </div>
+            <span
+              className={`catalog-status ${archived ? "catalog-status-archived" : "catalog-status-active"}`}
+            >
+              {archived ? "Đã lưu trữ" : "Đang hoạt động"}
+            </span>
+          </div>
+        </>
+      )}
       <ErrorBox error={error} />
       <form
-        className={bank ? "card grid" : "card management-form"}
+        className={bank ? "card grid" : "catalog-panel management-form"}
         onSubmit={async (e) => {
           e.preventDefault();
           try {
@@ -266,7 +357,7 @@ export function CatalogDetail({ bank = false }: { bank?: boolean }) {
               <Empty>Không tìm thấy sinh viên phù hợp.</Empty>
             )}
           <CatalogPager paging={students} className="management-pager" />
-          <h2>Danh sách lớp ({c.members?.length})</h2>
+          <h2>Danh sách lớp ({c.members?.length ?? 0})</h2>
           <ul
             className="class-student-list"
             aria-label="Sinh viên trong lớp"
@@ -305,6 +396,6 @@ export function CatalogDetail({ bank = false }: { bank?: boolean }) {
           ))}
         </>
       )}
-    </>
+    </div>
   );
 }

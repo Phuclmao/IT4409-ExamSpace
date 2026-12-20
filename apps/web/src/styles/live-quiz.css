@@ -1140,3 +1140,127 @@
   margin: 0;
   min-width: 0;
 }
+/* Teacher folio integration inside .qb-shell (student views unaffected). */
+.qb-shell .lq {
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.qb-shell .lq-index h1,
+.qb-shell .lq-builder > .qb-page-heading h1 {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+.qb-shell .lq-host .lq-heading {
+  border-top: 3px solid var(--qb-ink);
+  padding-top: 24px;
+  margin-bottom: 24px;
+}
+.qb-shell .lq-quiz-list {
+  border-top-color: var(--lq-ink);
+}
+.qb-shell .lq-builder .card {
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--lq-rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 24px 0;
+  margin-bottom: 0;
+}
+.qb-shell .lq-builder .choice {
+  border-radius: 0;
+  border-color: var(--lq-rule);
+  background: var(--lq-paper);
+}
+.qb-shell .lq button,
+.qb-shell .lq .button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.qb-shell .lq button:hover,
+.qb-shell .lq .button:hover {
+  background: #19443c;
+}
+.qb-shell .lq button:disabled {
+  opacity: 1;
+  background: #e4e7e1;
+  border-color: transparent;
+  color: var(--lq-muted);
+}
+.qb-shell .lq button.secondary {
+  background: var(--qb-surface);
+  color: var(--qb-secondary);
+  border-color: var(--qb-border);
+}
+.qb-shell .lq button.secondary:hover {
+  background: var(--qb-hover-tint);
+  border-color: var(--qb-control-border);
+}
+.qb-shell .lq button.danger {
+  color: #a1372d;
+  background: #fbede9;
+  border-color: #a1372d;
+}
+.qb-shell .lq button.danger:hover {
+  background: #f6ddd6;
+}
+.qb-shell .lq-control button,
+.qb-shell .lq-control .button {
+  width: 100%;
+  background: #f1f3df;
+  color: #204c43;
+  border-color: transparent;
+}
+.qb-shell .lq-control button:hover,
+.qb-shell .lq-control .button:hover {
+  background: #fffefa;
+}
+.qb-shell .lq-control button:disabled {
+  background: #d6ded4;
+  color: #535e59;
+  opacity: 1;
+}
+.qb-shell .lq-control :focus-visible {
+  outline-color: #fffefa;
+}
+.qb-shell .lq-waiting .lq-control button {
+  width: auto;
+  min-width: 200px;
+  background: var(--lq-green);
+  color: #fff;
+}
+.qb-shell .lq-waiting .lq-control button:hover {
+  background: #19443c;
+}
+.qb-shell .lq-waiting .lq-control button:disabled {
+  background: #d6ded4;
+  color: var(--lq-muted);
+}
+.qb-shell .lq-waiting .lq-control :focus-visible {
+  outline-color: #245ea6;
+}
+.qb-shell .lq-builder-back {
+  margin-top: 8px;
+}
+@media (max-width: 1180px) {
+  .qb-shell .lq-live-layout,
+  .qb-shell .lq-lobby-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .qb-shell .lq-index h1,
+  .qb-shell .lq-builder > .qb-page-heading h1 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+  .qb-shell .lq-waiting .lq-control button {
+    width: 100%;
+    min-width: 0;
+  }
+}

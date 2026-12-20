@@ -17,6 +17,9 @@ export function TeacherDashboard() {
   });
   return (
     <div className="teacher-dashboard">
+      <nav className="qb-breadcrumb" aria-label="Đường dẫn">
+        <span aria-current="page">Không gian giảng viên</span>
+      </nav>
       <div className="qb-page-heading">
         <div>
           <p className="qb-kicker">Cùng nhau khơi mở kiến thức</p>
@@ -50,16 +53,16 @@ export function TeacherDashboard() {
           fill="none"
           aria-hidden="true"
         >
-          <circle cx="181" cy="111" r="103" fill="#dedcf7" />
-          <circle cx="54" cy="59" r="9" fill="#e9c979" />
-          <circle cx="301" cy="172" r="5" fill="#9a96d9" />
+          <circle cx="181" cy="111" r="103" fill="#dce6db" />
+          <circle cx="54" cy="59" r="9" fill="#d9b566" />
+          <circle cx="301" cy="172" r="5" fill="#6d9184" />
           <rect
             x="97"
             y="33"
             width="148"
             height="179"
             rx="16"
-            fill="#aba6e7"
+            fill="#8fb0a4"
             transform="rotate(-12 97 33)"
           />
           <rect
@@ -68,12 +71,12 @@ export function TeacherDashboard() {
             width="148"
             height="179"
             rx="16"
-            fill="#fff"
+            fill="#fffefa"
             transform="rotate(8 132 13)"
           />
           <path
             d="m155 48 74 10m-77 6 47 7"
-            stroke="#5952a6"
+            stroke="#24574e"
             strokeWidth="6"
             strokeLinecap="round"
           />
@@ -83,32 +86,32 @@ export function TeacherDashboard() {
             width="97"
             height="28"
             rx="8"
-            fill="#eeedfc"
+            fill="#edf2eb"
             transform="rotate(8 148 87)"
           />
           <path
             d="m158 102 4 5 8-8m12 9 47 6"
-            stroke="#6057ba"
+            stroke="#24574e"
             strokeWidth="3"
             strokeLinecap="round"
           />
           <path
             d="m149 136 70 10m-74 12 53 7"
-            stroke="#e2e2ed"
+            stroke="#d7d9d1"
             strokeWidth="6"
             strokeLinecap="round"
           />
-          <circle cx="259" cy="176" r="28" fill="#4b47c9" />
+          <circle cx="259" cy="176" r="28" fill="#24574e" />
           <path
             d="m247 175 8 8 16-18"
-            stroke="white"
+            stroke="#fffefa"
             strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
             d="M59 159v18m-9-9h18"
-            stroke="#918acb"
+            stroke="#647f74"
             strokeWidth="3"
             strokeLinecap="round"
           />
