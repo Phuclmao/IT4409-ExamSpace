@@ -18,6 +18,7 @@ import { Markdown } from "../components/Markdown";
 import { AnswerControl } from "./attempts";
 import { remainingSeconds, formatTime } from "../lib/timer";
 import "../styles/live-quiz.css";
+import { Icon } from "../components/Icon";
 const QuizMarkdown = memo(Markdown);
 const QuizAnswerControl = memo(AnswerControl);
 function ReceiptMark() {
@@ -54,13 +55,19 @@ export function QuizList() {
   });
   return (
     <div className="lq lq-index">
-      <div className="lq-heading">
+      <nav className="qb-breadcrumb" aria-label="Đường dẫn">
+        <Link to="/teacher">Không gian giảng viên</Link>
+        <span>/</span>
+        <span aria-current="page">Live Quiz</span>
+      </nav>
+      <div className="qb-page-heading">
         <div>
+          <p className="qb-kicker">Hồ sơ giảng dạy / Live Quiz</p>
           <h1>Live Quiz</h1>
           <p>Chọn một Quiz để chuẩn bị và mở phòng cho sinh viên.</p>
         </div>
         <Link className="button" to="/teacher/quizzes/new">
-          Tạo Quiz
+          <Icon name="plus" size={16} /> Tạo Quiz
         </Link>
       </div>
       <ErrorBox
@@ -211,7 +218,25 @@ function QuizForm({ initial }: { initial?: Quiz }) {
   return (
     <div className="lq lq-builder">
       {guard.leave}
-      <h1>{initial ? "Chỉnh sửa" : "Tạo"} Live Quiz</h1>
+      <nav className="qb-breadcrumb" aria-label="Đường dẫn">
+        <Link to="/teacher">Không gian giảng viên</Link>
+        <span>/</span>
+        <Link to="/teacher/quizzes">Live Quiz</Link>
+        <span>/</span>
+        <span aria-current="page">{initial ? "Chỉnh sửa" : "Tạo Quiz"}</span>
+      </nav>
+      <div className="qb-page-heading">
+        <div>
+          <p className="qb-kicker">
+            {initial ? "Chỉnh sửa Live Quiz" : "Biên soạn / Live Quiz mới"}
+          </p>
+          <h1>{initial ? "Chỉnh sửa" : "Tạo"} Live Quiz</h1>
+          <p>
+            Chọn câu hỏi từ ngân hàng, đặt thời gian và mở phòng tương tác cho
+            lớp.
+          </p>
+        </div>
+      </div>
       <ErrorBox error={error || qs.error} />
       <p role="status">{guard.dirty ? "Có thay đổi chưa lưu" : notice}</p>
       <fieldset
@@ -374,6 +399,9 @@ function QuizForm({ initial }: { initial?: Quiz }) {
           ))}
         </section>
       ) : null}
+      <p className="lq-builder-back">
+        <Link to="/teacher/quizzes">← Về danh sách Live Quiz</Link>
+      </p>
     </div>
   );
 }
@@ -767,6 +795,15 @@ export function QuizRoom({ host = false }: { host?: boolean }) {
       data-revealed={!!state?.reveal}
       data-membership={membership}
     >
+      {host && (
+        <nav className="qb-breadcrumb" aria-label="Đường dẫn">
+          <Link to="/teacher">Không gian giảng viên</Link>
+          <span>/</span>
+          <Link to="/teacher/quizzes">Live Quiz</Link>
+          <span>/</span>
+          <span aria-current="page">Điều phối phiên</span>
+        </nav>
+      )}
       <div className="lq-heading">
         <div>
           <p className="lq-context">

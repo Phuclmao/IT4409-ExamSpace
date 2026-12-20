@@ -294,6 +294,8 @@ function QuestionForm({
     <>
       <DirtyGuard dirty={dirty} busy={busy} />
       <nav className="qb-breadcrumb" aria-label="Đường dẫn">
+        <Link to="/teacher">Không gian giảng viên</Link>
+        <span>/</span>
         <Link to="/teacher/question-banks">Ngân hàng câu hỏi</Link>
         <span>/</span>
         <Link to={`/teacher/question-banks/${bank.id}`}>{bank.title}</Link>
