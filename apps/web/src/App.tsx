@@ -115,15 +115,32 @@ function Shell() {
     user?.role === "STUDENT" &&
     (studentCatalog ||
       /^\/student\/(?:exams|attempts)\/[^/]+\/?$/.test(location.pathname));
-  const examManagement =
-    /^\/teacher\/exams(?:\/(?:new|[^/]+\/(?:edit|preview)))?\/?$/.test(
+  const teacherDashboard = /^\/teacher\/?$/.test(location.pathname);
+  const teacherClasses = /^\/teacher\/classes(\/|$)/.test(location.pathname);
+  const teacherQuestions = /^\/teacher\/(question-banks|questions)(\/|$)/.test(
+    location.pathname,
+  );
+  const examManagement = /^\/teacher\/exams(\/|$)/.test(location.pathname);
+  const teacherQuizzes =
+    /^\/teacher\/quizzes(?:\/(?:new|[^/]+\/edit))?\/?$/.test(
       location.pathname,
-    );
+    ) || /^\/teacher\/quiz-rooms\/[^/]+\/host\/?$/.test(location.pathname);
   const pilot =
     user?.role === "TEACHER" &&
-    (location.pathname === "/teacher" ||
+    (teacherDashboard ||
+      teacherClasses ||
+      teacherQuestions ||
       examManagement ||
-      /^\/teacher\/(question-banks|questions)(\/|$)/.test(location.pathname));
+      teacherQuizzes);
+  const topbarContext = teacherDashboard
+    ? "Tổng quan"
+    : teacherClasses
+      ? "Lớp học"
+      : teacherQuestions
+        ? "Thư viện câu hỏi"
+        : examManagement
+          ? "Bài thi"
+          : "Live Quiz";
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
     try {
       return localStorage.getItem("examspace.teacher.sidebar") === "collapsed";
@@ -164,7 +181,7 @@ function Shell() {
       className={
         "app-shell " +
         (pilot
-          ? `qb-shell${examManagement ? " exam-folio-shell" : ""}${sidebarCollapsed ? " qb-sidebar-collapsed" : ""}`
+          ? `qb-shell exam-folio-shell${sidebarCollapsed ? " qb-sidebar-collapsed" : ""}`
           : studentFocus
             ? "focus-shell"
             : "")
@@ -235,12 +252,7 @@ function Shell() {
                 />
               </button>
               <span className="qb-topbar-context">
-                Không gian giảng dạy <span>/</span>{" "}
-                {location.pathname === "/teacher"
-                  ? "Tổng quan"
-                  : examManagement
-                    ? "Bài thi"
-                    : "Thư viện câu hỏi"}
+                Không gian giảng dạy <span>/</span> {topbarContext}
               </span>
             </div>
           )}

@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Icon, type IconName } from "./Icon";
+
 const paths = [
   ["/teacher", "Tổng quan", "overview"],
   ["/teacher/classes", "Lớp học", "people"],
@@ -7,8 +8,10 @@ const paths = [
   ["/teacher/exams", "Bài thi", "exam"],
   ["/teacher/quizzes", "Live Quiz", "bolt"],
 ] satisfies [string, string, IconName][];
+
 export function ApplicationSidebar() {
   const { pathname } = useLocation();
+  const current = pathname.replace(/\/+$/, "") || "/";
   return (
     <aside className="qb-sidebar" id="teacher-navigation">
       <Link className="qb-brand" to="/teacher">
@@ -21,9 +24,10 @@ export function ApplicationSidebar() {
       <nav aria-label="Điều hướng giảng viên">
         {paths.map(([path, label, shape]) => {
           const active =
-            pathname === path ||
-            (path !== "/teacher" && pathname.startsWith(`${path}/`)) ||
-            (shape === "book" && pathname.startsWith("/teacher/questions/"));
+            current === path ||
+            (path !== "/teacher" && current.startsWith(`${path}/`)) ||
+            (shape === "book" && current.startsWith("/teacher/questions/")) ||
+            (shape === "bolt" && current.startsWith("/teacher/quiz-rooms/"));
           return (
             <Link
               key={path}
