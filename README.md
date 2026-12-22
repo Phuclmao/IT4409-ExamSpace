@@ -54,7 +54,19 @@ npm run dev
 
 Web chạy ở `http://localhost:5173`, API health ở `http://localhost:3000/api/health`. Thiếu cấu hình Storage thì các luồng không có ảnh vẫn chạy, còn upload trả 503. Bảng biến môi trường đầy đủ xem trong [DEPLOYMENT](docs/DEPLOYMENT.md).
 
-## Tài khoản demo — chỉ dùng cho development
+## Tài khoản dùng thử trên bản đã deploy
+
+Đăng nhập tại https://examspace-staging-rc.onrender.com (lần mở đầu có thể mất khoảng một phút vì gói free tự ngủ):
+
+| Role | Email | Mật khẩu |
+| --- | --- | --- |
+| TEACHER | demo.gv@example.com | `Demo-wgAGR3Ygncdp` |
+| STUDENT | demo.sv1@example.com | `Demo-ZsUQglQqNMNJ` |
+| STUDENT | demo.sv2@example.com | `Demo-LRvOlUXKW4F5` |
+
+Tài khoản ADMIN không công khai; liên hệ nhóm để được cấp.
+
+## Tài khoản demo — chỉ dùng cho development khi chạy local
 
 Mật khẩu mặc định là **DevOnly!2026**:
 
